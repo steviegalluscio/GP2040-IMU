@@ -52,10 +52,24 @@ void SInputDriver::initialize() {
 		.xfer_cb = hidd_xfer_cb,
 		.sof = NULL
 	};
+	featuresOutputPending = true;
 }
 
 // Generate HID report from gamepad and send to TUSB Device
 bool SInputDriver::process(Gamepad * gamepad) {
+	// Wake up TinyUSB device
+	if (tud_suspended())
+		tud_remote_wakeup();
+
+	// Check if we need to send features
+	if(featuresOutputPending && tud_hid_ready()){
+		SInputFeatures sinputFeatureReport{};
+		if(tud_hid_report(0, &sinputFeatureReport, sizeof(sinputFeatureReport))) {
+			featuresOutputPending = false;
+			return true;
+		}
+	}
+
 	sinputReport.report_id = 0x01;
 	sinputReport.imu_timestamp_us = static_cast<uint32_t>(getMicro());
 	sinputReport.left_x = static_cast<int16_t>(gamepad->state.lx - 0x8000);
@@ -114,10 +128,6 @@ bool SInputDriver::process(Gamepad * gamepad) {
 		sinputReport.trigger_r = gamepad->pressedR2() ? 32767 : -32768;
 	}
 
-	// Wake up TinyUSB device
-	if (tud_suspended())
-		tud_remote_wakeup();
-
 	void * report = &sinputReport;
 	uint16_t report_size = sizeof(sinputReport);
 	if (memcmp(last_report, report, report_size) != 0)
@@ -138,8 +148,12 @@ uint16_t SInputDriver::get_report(uint8_t report_id, hid_report_type_t report_ty
 	return sizeof(sinputReport);
 }
 
-// Only PS4 does anything with set report
-void SInputDriver::set_report(uint8_t report_id, hid_report_type_t report_type, uint8_t const *buffer, uint16_t bufsize) {}
+// Check if we need to send features
+void SInputDriver::set_report(uint8_t report_id, hid_report_type_t report_type, uint8_t const *buffer, uint16_t bufsize) {
+	if (report_id == 0x03 && bufsize > 0 && buffer[0] == SINPUT_CMD_FEATURES) {
+		featuresOutputPending = true;
+	}
+}
 
 // Only XboxOG and Xbox One use vendor control xfer cb
 bool SInputDriver::vendor_control_xfer_cb(uint8_t rhport, uint8_t stage, tusb_control_request_t const *request) {

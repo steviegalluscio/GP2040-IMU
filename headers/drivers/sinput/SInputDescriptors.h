@@ -61,6 +61,13 @@
 #define SINPUT_MASK_MISC_10     (1UL << 31)
 
 
+typedef enum {
+    SINPUT_CMD_HAPTICS = 0x01,
+    SINPUT_CMD_FEATURES = 0x02,
+    SINPUT_CMD_PLAYER_LEDS = 0x03,
+    SINPUT_CMD_JOYSTICK_RGB = 0x04
+} SInputCommandID;
+
 // https://docs.handheldlegend.com/s/sinput/doc/input-0x01-mjqXVwnSNu
 typedef struct __attribute((packed, aligned(1)))
 {
@@ -90,6 +97,25 @@ typedef struct __attribute((packed, aligned(1)))
 	int16_t touchpad_2_pressure;
 	uint8_t reserved_bulk[17];
 } SInputReport;
+
+// https://docs.handheldlegend.com/s/sinput/doc/features-0x02-LN33Mt9kan
+typedef struct __attribute__((packed)) {
+    uint8_t  report_id = HID_REPORT_TYPE_OUTPUT;
+    uint8_t  command_id = SINPUT_CMD_FEATURES;
+    uint16_t protocol_version = 0x0100; // 1.0
+    uint8_t  feature_flags1 = 0xFF; // Enable all
+    uint8_t  feature_flags2 = 0;
+    uint8_t  gamepad_type = 1;
+    uint8_t  product_metadata = (1 << 5); // Set face style  // TODO: work on this https://docs.handheldlegend.com/s/sinput/doc/product-metadata-BH1SOtRDQV
+    uint16_t polling_rate_us = 1000;
+    uint16_t accel_g_range = 16;
+    uint16_t gyro_dps_range = 2000;
+    uint8_t  button_usage[4] = {0xFF, 0xFF, 0x0F, 0x06};
+    uint8_t  touchpad_count = 0;
+    uint8_t  touchpad_fingers = 0;
+    uint8_t  device_id[6] = {0};
+    uint8_t  reserved_bulk[38] = {0};
+} SInputFeatures;
 
 static const uint8_t sinput_string_language[]     = { 0x09, 0x04 };
 static const uint8_t sinput_string_manufacturer[] = "Open Stick Community";

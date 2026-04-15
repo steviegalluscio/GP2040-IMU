@@ -28,6 +28,7 @@ public:
 private:
     uint8_t last_report[CFG_TUD_ENDPOINT0_SIZE] = { };
     SInputReport sinputReport;
+    bool featuresOutputPending = false;
 };
 
 #endif // _SINPUT_DRIVER_H_
