@@ -10,8 +10,8 @@
 #define HID_ENDPOINT_SIZE 64
 
 // https://docs.handheldlegend.com/s/sinput/doc/sinput-hid-protocol-dev-SNSaEw36nc
-#define VENDOR_ID		0x10C6
-#define PRODUCT_ID		0x2E8A
+#define VENDOR_ID		0x2E8A
+#define PRODUCT_ID		0x10C6
 
 /**************************************************************************
  *
