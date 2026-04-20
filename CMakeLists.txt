@@ -295,6 +295,7 @@ src/addons/spi_analog_ads1256.cpp
 src/addons/gamepad_usb_host.cpp
 src/addons/gamepad_usb_host_listener.cpp
 src/addons/tg16_input.cpp
+src/addons/imu.cpp
 src/animationstation/animation.cpp
 src/animationstation/animationstation.cpp
 src/animationstation/effects/chase.cpp
@@ -332,6 +333,7 @@ WiiExtension
 SNESpad
 pico_mbedtls
 nanopb
+LSM6DS3
 )
 
 target_include_directories(${PROJECT_NAME} PUBLIC

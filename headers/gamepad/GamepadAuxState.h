@@ -74,6 +74,9 @@ struct GamepadAux3DRelativeSensor
     int16_t x = 0;
     int16_t y = 0;
     int16_t z = 0;
+    uint16_t range = 0;
+    uint16_t resNumer = 1;
+    uint16_t resDenom = 1; 
 };
 
 struct GamepadAux4DSensor
@@ -131,8 +134,8 @@ struct GamepadAuxSensors
     GamepadAux3DRelativeSensor mouse;
 
     GamepadAux3DSensor touchpad[GAMEPAD_AUX_MAX_TOUCHPADS];
-    GamepadAux3DSensor gyroscope;
-    GamepadAux3DSensor accelerometer;
+    GamepadAux3DRelativeSensor gyroscope;
+    GamepadAux3DRelativeSensor accelerometer;
     GamepadAux3DSensor magnetometer;
     GamepadAux4DSensor timeOfFlight;
 

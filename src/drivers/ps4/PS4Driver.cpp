@@ -30,22 +30,22 @@ static constexpr uint8_t output_0x03[] = {
 //--------------------------------------------------
 // Use for normal controlller support.
 //--------------------------------------------------
-//    0x21, 0x27, 0x04, 0xcf, 0x00, 0x2c, 0x56,
-//    0x08, 0x00, 0x3d, 0x00, 0xe8, 0x03, 0x04, 0x00,
-//    0xff, 0x7f, 0x0d, 0x0d, 0x00, 0x00, 0x00, 0x00,
-//    0x0D, 0x84, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
-//    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-//    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+   0x21, 0x27, 0x04, 0xcf, 0x00, 0x2c, 0x56,
+   0x08, 0x00, 0x3d, 0x00, 0xe8, 0x03, 0x04, 0x00,
+   0xff, 0x7f, 0x0d, 0x0d, 0x00, 0x00, 0x00, 0x00,
+   0x0D, 0x84, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
+   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+   0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 
-//--------------------------------------------------
-// Use for wheel support. What's different?
-//--------------------------------------------------
-    0x21, 0x27, 0x03, 0x11, 0x06, 0x00, 0x00, 
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x0D, 0x0D, 0x00, 0x00, 0x00, 0x00,
-    0x0D, 0x84, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+// //--------------------------------------------------
+// // Use for wheel support. What's different?
+// //--------------------------------------------------
+//     0x21, 0x27, 0x03, 0x11, 0x06, 0x00, 0x00, 
+//     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+//     0x00, 0x00, 0x0D, 0x0D, 0x00, 0x00, 0x00, 0x00,
+//     0x0D, 0x84, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00,
+//     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+//     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
 };
 
 // Bluetooth device and host details
@@ -298,11 +298,11 @@ void PS4Driver::initialize() {
         .controllerType = (uint8_t)controllerType,
         .touchpadParam = {0x2c, 0x56},
         .imuConfig = {
-            .gyroRange = 0x0008,
-            .gyroResPerDegDenom = 0x003D,
-            .gyroResPerDegNumer = 0x03E8,
-            .accelRange = 0x0004,
-            .accelResPerG = 0x7FFF,
+            .gyroRange = gamepad->auxState.sensors.gyroscope.range,
+            .gyroResPerDegDenom = gamepad->auxState.sensors.gyroscope.resDenom,
+            .gyroResPerDegNumer = gamepad->auxState.sensors.gyroscope.resNumer,
+            .accelResPerGDenom = gamepad->auxState.sensors.accelerometer.resDenom,
+            .accelResPerGNumer = gamepad->auxState.sensors.accelerometer.resNumer,
         },
         .magicID = 0x0d0d,
         .mystery1 = {},
@@ -661,6 +661,7 @@ bool PS4Driver::process(Gamepad * gamepad) {
         ps4Report.gamepad.touchpadData = touchpadData;
     }
 
+    /*
     if (gamepad->auxState.sensors.accelerometer.enabled) {
         ps4Report.gamepad.sensorData.accelerometer.x = ((gamepad->auxState.sensors.accelerometer.x & 0xFF) << 8) | ((gamepad->auxState.sensors.accelerometer.x & 0xFF00) >> 8);
         ps4Report.gamepad.sensorData.accelerometer.y = ((gamepad->auxState.sensors.accelerometer.y & 0xFF) << 8) | ((gamepad->auxState.sensors.accelerometer.y & 0xFF00) >> 8);
@@ -671,6 +672,20 @@ bool PS4Driver::process(Gamepad * gamepad) {
         ps4Report.gamepad.sensorData.gyroscope.x = ((gamepad->auxState.sensors.gyroscope.x & 0xFF) << 8) | ((gamepad->auxState.sensors.gyroscope.x & 0xFF00) >> 8);
         ps4Report.gamepad.sensorData.gyroscope.y = ((gamepad->auxState.sensors.gyroscope.y & 0xFF) << 8) | ((gamepad->auxState.sensors.gyroscope.y & 0xFF00) >> 8);
         ps4Report.gamepad.sensorData.gyroscope.z = ((gamepad->auxState.sensors.gyroscope.z & 0xFF) << 8) | ((gamepad->auxState.sensors.gyroscope.z & 0xFF00) >> 8);
+    }
+        */
+    if (gamepad->auxState.sensors.accelerometer.enabled) {
+
+        //TODO: remove shift elsewhere or add back
+        ps4Report.gamepad.sensorData.accelerometer.x = gamepad->auxState.sensors.accelerometer.x;
+        ps4Report.gamepad.sensorData.accelerometer.y = gamepad->auxState.sensors.accelerometer.y;
+        ps4Report.gamepad.sensorData.accelerometer.z = gamepad->auxState.sensors.accelerometer.z;
+    }
+
+    if (gamepad->auxState.sensors.gyroscope.enabled) {
+        ps4Report.gamepad.sensorData.gyroscope.x = gamepad->auxState.sensors.gyroscope.x;
+        ps4Report.gamepad.sensorData.gyroscope.y = gamepad->auxState.sensors.gyroscope.y;
+        ps4Report.gamepad.sensorData.gyroscope.z = gamepad->auxState.sensors.gyroscope.z;
     }
 
     // Wake up TinyUSB device

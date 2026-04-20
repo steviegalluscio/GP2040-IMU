@@ -5,3 +5,6 @@
 	path = lib/pico_pio_usb
 	url = https://github.com/OpenStickCommunity/Pico-PIO-USB.git
 	branch = dev
+[submodule "lib/LSM6DS3/lsm6ds3-pid"]
+	path = lib/LSM6DS3/lsm6ds3-pid
+	url = https://github.com/STMicroelectronics/lsm6ds3-pid

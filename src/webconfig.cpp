@@ -1889,6 +1889,12 @@ std::string setAddonOptions()
     docToValue(heTriggerOptions.emaSmoothing, doc, "heTriggerSmoothing");
     docToValue(heTriggerOptions.smoothingFactor, doc, "heTriggerSmoothingFactor");
 
+    IMUOptions& imuOptions = Storage::getInstance().getAddonOptions().imuOptions;
+    docToValue(imuOptions.enabled, doc, "IMUEnabled");
+    docToValue(imuOptions.spiBlock, doc, "imuSpiBlock1");
+    docToPin(imuOptions.csPin1, doc, "imuCsPin1");
+    docToValue(imuOptions.enableCalibration, doc, "imuEnableCalibration");
+
     EventManager::getInstance().triggerEvent(new GPStorageSaveEvent(true));
 
     return serialize_json(doc);
@@ -2346,6 +2352,12 @@ std::string getAddonOptions()
     writeDoc(doc, "muxADCPin3", cleanPin(heTriggerOptions.muxADCPin3));
     writeDoc(doc, "heTriggerSmoothing", heTriggerOptions.emaSmoothing);
     writeDoc(doc, "heTriggerSmoothingFactor", heTriggerOptions.smoothingFactor);
+
+    IMUOptions& imuOptions = Storage::getInstance().getAddonOptions().imuOptions;
+    writeDoc(doc, "IMUEnabled", imuOptions.enabled);
+    writeDoc(doc, "imuSpiBlock1", imuOptions.spiBlock);
+    writeDoc(doc, "imuCsPin1", cleanPin(imuOptions.csPin1));
+    writeDoc(doc, "imuEnableCalibration", imuOptions.enableCalibration);
 
     return serialize_json(doc);
 }

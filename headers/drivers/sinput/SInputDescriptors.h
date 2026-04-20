@@ -108,7 +108,7 @@ typedef struct __attribute__((packed)) {
     uint8_t  gamepad_type = 1;
     uint8_t  product_metadata = (1 << 5); // Set face style  // TODO: work on this https://docs.handheldlegend.com/s/sinput/doc/product-metadata-BH1SOtRDQV
     uint16_t polling_rate_us = 1000;
-    uint16_t accel_g_range = 16;
+    uint16_t accel_g_range = 4;
     uint16_t gyro_dps_range = 2000;
     uint8_t  button_usage[4] = {0xFF, 0xFF, 0x0F, 0x06};
     uint8_t  touchpad_count = 0;

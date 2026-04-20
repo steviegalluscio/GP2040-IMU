@@ -131,10 +131,10 @@ struct PSSensor {
 };
 
 struct PSSensorData {
-    uint16_t battery;
+    uint8_t battery;
     PSSensor gyroscope;
     PSSensor accelerometer;
-    uint8_t misc[4];
+    uint8_t misc[5];
     uint8_t powerLevel : 4;
     uint8_t charging : 1;
     uint8_t headphones : 1;
@@ -214,8 +214,8 @@ typedef struct __attribute__((packed)) {
     uint16_t gyroRange = 0;
     uint16_t gyroResPerDegDenom = 0;
     uint16_t gyroResPerDegNumer = 0;
-    uint16_t accelRange = 0;
-    uint16_t accelResPerG = 0;
+    uint16_t accelResPerGDenom = 0;
+    uint16_t accelResPerGNumer = 0;
 } PS4IMUConfig;
 
 typedef struct __attribute__((packed)) {

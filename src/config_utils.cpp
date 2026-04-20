@@ -36,6 +36,7 @@
 #include "addons/gamepad_usb_host.h"
 #include "addons/he_trigger.h"
 #include "addons/tg16_input.h"
+#include "addons/imu.h"
 
 #include "CRC32.h"
 #include "FlashPROM.h"
@@ -1143,6 +1144,12 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     INIT_UNSET_PROPERTY(config.addonOptions.tg16Options, dataPin1, TG16_PAD_DATA_PIN1);
     INIT_UNSET_PROPERTY(config.addonOptions.tg16Options, dataPin2, TG16_PAD_DATA_PIN2);
     INIT_UNSET_PROPERTY(config.addonOptions.tg16Options, dataPin3, TG16_PAD_DATA_PIN3);
+
+    // addonOptions.imuOptions
+    INIT_UNSET_PROPERTY(config.addonOptions.imuOptions, enabled, !!IMU_ENABLED);
+    INIT_UNSET_PROPERTY(config.addonOptions.imuOptions, spiBlock, (SPI_IMU_BLOCK1 == spi0) ? 0 : 1)
+    INIT_UNSET_PROPERTY(config.addonOptions.imuOptions, csPin1, SPI_IMU_CS_PIN1);
+    INIT_UNSET_PROPERTY(config.addonOptions.imuOptions, enableCalibration, false);
 }
 
 

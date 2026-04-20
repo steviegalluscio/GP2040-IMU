@@ -894,6 +894,15 @@ message HETriggerOptions
     optional int32 smoothingFactor = 13;
 }
 
+
+message IMUOptions
+{
+    optional bool enabled = 1;
+    optional int32 spiBlock = 2;
+    optional int32 csPin1 = 3;
+    optional bool enableCalibration = 4;
+}
+
 message AddonOptions
 {
     optional BootselButtonOptions bootselButtonOptions = 1;
@@ -926,6 +935,7 @@ message AddonOptions
     optional GamepadUSBHostOptions gamepadUSBHostOptions = 28;
     optional TG16Options tg16Options = 29;
     optional HETriggerOptions heTriggerOptions = 30;
+    optional IMUOptions imuOptions = 31;
 }
 
 message MigrationHistory

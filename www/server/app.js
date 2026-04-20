@@ -578,6 +578,10 @@ app.get('/api/getAddonsOptions', (req, res) => {
 		tg16PadDataPin3: -1,
 		TG16padAddonEnabled: 1,
 		HETriggerEnabled: 1,
+		IMUEnabled: 1,
+		imuSpiBlock1: 0,
+		imuCsPin1: -1,
+		imuEnableCalibration: 0,
 		usedPins: Object.values(picoController),
 	});
 });

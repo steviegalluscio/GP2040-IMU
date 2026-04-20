@@ -217,4 +217,8 @@ export default {
 	'tg16-extension-data-pin2-label': 'Data GPIO Pin 2 (D_SELECT)',
 	'tg16-extension-data-pin3-label': 'Data GPIO Pin 3 (L_RUN)',
 	'tg16-extension-desc-header': 'PC Engine/TurboGrafx-16 Extension Mapping',
+	'imu-header-text': 'IMU (SPI)',
+	'imu-block-label': 'SPI Block',
+	'imu-cs-pin': 'Chip Select (CS) GPIO Pin',
+	'imu-enable-calibration': 'Calibrate on Reboot',
 };

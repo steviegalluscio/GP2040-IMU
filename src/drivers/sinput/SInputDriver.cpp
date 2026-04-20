@@ -64,6 +64,8 @@ bool SInputDriver::process(Gamepad * gamepad) {
 	// Check if we need to send features
 	if(featuresOutputPending && tud_hid_ready()){
 		SInputFeatures sinputFeatureReport{};
+		sinputFeatureReport.gyro_dps_range = gamepad->auxState.sensors.gyroscope.range;
+		sinputFeatureReport.accel_g_range = gamepad->auxState.sensors.accelerometer.range;
 		if(tud_hid_report(0, &sinputFeatureReport, sizeof(sinputFeatureReport))) {
 			featuresOutputPending = false;
 			return true;
@@ -127,6 +129,19 @@ bool SInputDriver::process(Gamepad * gamepad) {
 		sinputReport.trigger_l = gamepad->pressedL2() ? 32767 : -32768;
 		sinputReport.trigger_r = gamepad->pressedR2() ? 32767 : -32768;
 	}
+
+	if (gamepad->auxState.sensors.accelerometer.enabled) {
+        sinputReport.accel_x = -gamepad->auxState.sensors.accelerometer.x;
+        sinputReport.accel_y = gamepad->auxState.sensors.accelerometer.z;
+        sinputReport.accel_z = gamepad->auxState.sensors.accelerometer.y;
+    }
+
+    if (gamepad->auxState.sensors.gyroscope.enabled) {
+        sinputReport.gyro_x = -gamepad->auxState.sensors.gyroscope.x;
+        sinputReport.gyro_y = gamepad->auxState.sensors.gyroscope.z;
+		sinputReport.gyro_z = gamepad->auxState.sensors.gyroscope.y;
+		sinputReport.imu_timestamp_us = to_ms_since_boot(get_absolute_time());
+    }
 
 	void * report = &sinputReport;
 	uint16_t report_size = sizeof(sinputReport);

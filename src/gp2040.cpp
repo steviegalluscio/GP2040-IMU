@@ -31,6 +31,7 @@
 #include "addons/gamepad_usb_host.h"
 #include "addons/he_trigger.h"
 #include "addons/tg16_input.h"
+#include "addons/imu.h"
 
 // Pico includes
 #include "pico/bootrom.h"
@@ -120,6 +121,7 @@ void GP2040::setup() {
 	addons.LoadAddon(new RotaryEncoderInput());
 	addons.LoadAddon(new PCF8575Addon());
 	addons.LoadAddon(new TG16padInput());
+	addons.LoadAddon(new IMUInput());
 
 	// Input override addons
 	addons.LoadAddon(new ReverseInput());
@@ -466,7 +468,7 @@ GP2040::BootAction GP2040::getBootAction() {
                                     return BootAction::SET_INPUT_MODE_XBONE;
                                 case INPUT_MODE_SWITCH_PRO:
                                     return BootAction::SET_INPUT_MODE_SWITCH_PRO;
-                                case INPUT_MODE_SINPUT:
+								case INPUT_MODE_SINPUT:
                                     return BootAction::SET_INPUT_MODE_SINPUT;
                                 default:
                                     return BootAction::NONE;
